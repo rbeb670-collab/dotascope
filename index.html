@@ -108,10 +108,67 @@ footer{color:#c1b2d0}
  font-size:12px;text-align:center
 }
 
+
+.header-right{display:flex;align-items:center;gap:14px}
+#lang{
+ width:auto;min-width:148px;appearance:none;cursor:pointer;
+ padding:10px 36px 10px 14px;border-radius:999px!important;
+ border:1px solid #70558d;background:#2c1b42;color:#fff;
+ font-size:12px;font-weight:750;letter-spacing:.2px;
+ box-shadow:0 4px 14px #09041135;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23e9dcfa' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+ background-repeat:no-repeat;background-position:right 13px center
+}
+#lang:hover{border-color:#c7a8ff;box-shadow:0 0 0 3px #c7a8ff22}
+#lang option{background:#261638;color:#fff}
+.position-intro{color:#c5b4d7;font-size:12px;margin:8px 0 10px}
+.position-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 8px}
+.position-tab{
+ border:1px solid #dfd2ed;background:#f5f0fb;color:#57446e;
+ border-radius:999px;padding:9px 13px;cursor:pointer;font-size:12px;font-weight:750;
+ transition:transform .2s ease,background .2s ease,border-color .2s ease,box-shadow .2s ease
+}
+.position-tab:hover{transform:translateY(-2px);border-color:#9a78c5}
+.position-tab.active{background:#3b2455;color:#fff;border-color:#c7a8ff;box-shadow:0 5px 16px #2a17452b}
+.position-meta{font-size:11px;color:#c2afd6;margin:4px 0 10px;min-height:16px}
+.panel,.stat,.patch,.modal,.buildbox,.detailstats>div,.hero-row,.search input,.filters select,.close,.position-tab,.position-meta,.build-item,.portrait{border-radius:14px}
+.panel{border-radius:16px}
+.stat{border-radius:16px}
+.search input,.filters select{border-radius:13px}
+.modal{border-radius:20px}
+.modalhero{border-radius:18px 18px 0 0}
+.close{border-radius:10px}
+.buildbox{border-radius:15px}
+.build-item{border-radius:11px}
+.detailstats>div{border-radius:13px}
+.hero-row{
+ margin:5px 8px;border:1px solid transparent;border-radius:13px;
+ transition:transform .22s cubic-bezier(.2,.8,.2,1),background-color .22s ease,border-color .22s ease,box-shadow .22s ease;
+ transform:translateY(0);will-change:transform
+}
+.hero-row:hover{
+ transform:translateY(-3px);background:#3a2453;border-color:#fff;
+ box-shadow:0 8px 18px #10071e45,0 0 0 1px #ffffff38
+}
+.hero-row.active{
+ transform:translateY(-4px);background:#452b62;border-color:#fff;
+ box-shadow:0 9px 22px #10071e55,0 0 0 1px #ffffff55
+}
+@media(max-width:700px){
+ .header-right{gap:8px}
+ #lang{min-width:116px;padding:9px 30px 9px 10px;font-size:11px}
+ .position-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .position-tab{width:100%;text-align:center;padding:9px 7px}
+}
+@media(prefers-reduced-motion:reduce){
+ .hero-row,.position-tab{transition:none!important}
+ .hero-row:hover,.hero-row.active,.position-tab:hover{transform:none!important}
+}
+
 </style>
 </head>
 <body>
-<header><div class="brand">DOTA<span>SCOPE</span></div><div class="nav"><b data-t="heroes">Heroes</b><span data-t="analytics">Analytics</span><span data-t="builds">Builds</span></div><div class="header-right"><select id="lang" aria-label="Language"><option value="en">EN</option><option value="uk">UA</option><option value="ru">RU</option></select><div class="live" data-t="live">● LIVE DATA</div></div></header>
+<header><div class="brand">DOTA<span>SCOPE</span></div><div class="nav"><b data-t="heroes">Heroes</b><span data-t="analytics">Analytics</span><span data-t="builds">Builds</span></div><div class="header-right"><select id="lang" aria-label="Language" title="Choose language"><option value="en">🇬🇧 English</option><option value="uk">🇺🇦 Українська</option><option value="ru">🇷🇺 Русский</option></select><div class="live" data-t="live">● LIVE DATA</div></div></header>
 <main>
  <section class="herohead"><div><div class="eyebrow">Dota 2 · Analytics</div><h1 data-t="title">Hero Statistics</h1><div class="sub" data-t="subtitle">Explore the meta, win rates and popular builds.</div></div><div class="patch" data-t="patchLive">OpenDota · live statistics</div></section>
  <section class="stats"><div class="stat"><small data-t="heroesCount">Heroes in database</small><strong id="heroCount">—</strong></div><div class="stat"><small data-t="average">Average win rate</small><strong id="avgRate">—</strong></div><div class="stat"><small data-t="matches">Total matches in sample</small><strong id="totalMatches">—</strong></div></section>
@@ -119,7 +176,7 @@ footer{color:#c1b2d0}
  <section class="panel"><div class="paneltop"><h2 data-t="ranking">Hero Rankings</h2><span class="muted" id="resultCount">Завантаження...</span></div><div class="tablehead"><span data-t="hero">Hero</span><span data-t="winrate">Win rate</span><span data-t="picks">Picks</span><span data-t="wins">Wins</span><span data-t="attribute">Attribute</span></div><div id="heroList"><div class="empty" data-t="loading">Loading Dota 2 statistics…</div></div></section>
 </main>
 <footer data-t="footer">DotaScope is a fan-made statistics project and is not affiliated with Valve or Dotabuff.</footer>
-<div class="modalback" id="modalback"><div class="modal"><div class="modalhero" id="modalImage"></div><div class="modalbody"><button class="close" id="close" data-t="close">Close ✕</button><div class="eyebrow" data-t="profile">HERO PROFILE</div><h2 id="modalName">Герой</h2><div class="sub" id="modalRoles"></div><div class="detailstats" id="detailStats"></div><h3 data-t="popularItems">Popular Items by Game Stage</h3><div class="buildgrid" id="builds"><div class="empty" data-t="loadingBuild">Loading item build…</div></div><div class="note" data-t="buildNote">Items are ranked by purchase count in OpenDota data for each match stage. These are popular purchases, not a guaranteed best build.</div></div></div></div>
+<div class="modalback" id="modalback"><div class="modal"><div class="modalhero" id="modalImage"></div><div class="modalbody"><button class="close" id="close" data-t="close">Close ✕</button><div class="eyebrow" data-t="profile">HERO PROFILE</div><h2 id="modalName">Герой</h2><div class="sub" id="modalRoles"></div><div class="detailstats" id="detailStats"></div><h3 data-t="popularItems">Popular Items by Game Stage</h3><div class="position-intro" id="positionIntro" data-t="positionIntro">Choose a position to see this hero’s most common item purchases.</div><div class="position-tabs" id="positionTabs" role="group" aria-label="Hero position"></div><div class="position-meta" id="positionMeta"></div><div class="buildgrid" id="builds"><div class="empty" data-t="loadingBuild">Loading item build…</div></div><div class="note" id="positionNote" data-t="positionNote">Positions are estimated by each player’s GPM and last hits within their team. Positions 4 and 5 are approximate.</div></div></div></div>
 <script>
 
 const I18N={
@@ -133,6 +190,7 @@ sortName:'By name',ranking:'Hero Rankings',hero:'Hero',winrate:'Win rate',picks:
 attribute:'Attribute',loading:'Loading Dota 2 statistics…',footer:'DotaScope is a fan-made statistics project and is not affiliated with Valve or Dotabuff.',
 close:'Close ✕',profile:'HERO PROFILE',popularItems:'Popular Items by Game Stage',loadingBuild:'Loading item build…',
 buildNote:'Items are ranked by purchase count in OpenDota data for each match stage. These are popular purchases, not a guaranteed best build.',
+positionIntro:'Choose a position to see this hero’s most common item purchases.',positionNote:'Position is estimated by ranking players on each team by GPM, with last hits as a tiebreaker. Positions 4 and 5 are approximate.',positionMeta:'parsed matches in this sample',positionLoading:'Loading position builds…',positionUnavailable:'Position-based builds are temporarily unavailable. Please try again later.',noPositionData:'No parsed item purchases were found for this position.',pos1:'Pos 1 · Carry',pos2:'Pos 2 · Mid',pos3:'Pos 3 · Offlane',pos4:'Pos 4 · Soft Support',pos5:'Pos 5 · Hard Support',
 offline:'Offline catalog · API unavailable',offlineNotice:'Showing local hero catalog. Live statistics and builds need an OpenDota connection.',
 retry:'↻ Try again',itemsError:'Could not load items. Check your connection and reopen this hero.',
 noItems:'OpenDota has no item purchase data for this hero yet.',noStage:'No data for this stage',
@@ -150,6 +208,7 @@ sortName:'За назвою',ranking:'Рейтинг героїв',hero:'Гер�
 attribute:'Атрибут',loading:'Завантажуємо статистику Dota 2…',footer:'DotaScope — фанатський статистичний проєкт. Не пов’язаний із Valve або Dotabuff.',
 close:'Закрити ✕',profile:'ПРОФІЛЬ ГЕРОЯ',popularItems:'Популярні предмети за етапами гри',loadingBuild:'Завантажуємо збірку…',
 buildNote:'Предмети відсортовані за кількістю покупок у даних OpenDota для кожної стадії матчу. Це популярні покупки, а не гарантовано найкраща збірка.',
+positionIntro:'Обери позицію, щоб побачити найпопулярніші покупки цього героя.',positionNote:'Позиція приблизно визначається за рейтингом гравців команди за GPM, а кількість добивань використовується як додатковий критерій. Позиції 4 і 5 можуть бути неточними.',positionMeta:'розібраних матчів у вибірці',positionLoading:'Завантажуємо збірку позиції…',positionUnavailable:'Збірки за позиціями тимчасово недоступні. Спробуй пізніше.',noPositionData:'Для цієї позиції не знайдено розібраних покупок предметів.',pos1:'Поз. 1 · Керрі',pos2:'Поз. 2 · Мід',pos3:'Поз. 3 · Офлейн',pos4:'Поз. 4 · Семі-сапорт',pos5:'Поз. 5 · Хард-сапорт',
 offline:'Локальний каталог · API недоступне',offlineNotice:'Показано локальний каталог героїв. Для актуальної статистики та збірок потрібне з’єднання з OpenDota.',
 retry:'↻ Спробувати знову',itemsError:'Не вдалося завантажити предмети. Перевір з’єднання та відкрий героя ще раз.',
 noItems:'OpenDota поки не має даних про покупки цього героя.',noStage:'Немає даних для цієї стадії',
@@ -167,6 +226,7 @@ sortName:'По названию',ranking:'Рейтинг героев',hero:'Г�
 attribute:'Атрибут',loading:'Загружаем статистику Dota 2…',footer:'DotaScope — фанатский статистический проект. Не связан с Valve или Dotabuff.',
 close:'Закрыть ✕',profile:'ПРОФИЛЬ ГЕРОЯ',popularItems:'Популярные предметы по стадиям игры',loadingBuild:'Загружаем сборку…',
 buildNote:'Предметы отсортированы по количеству покупок в данных OpenDota для каждой стадии матча. Это популярные покупки, а не гарантированно лучшая сборка.',
+positionIntro:'Выбери позицию, чтобы увидеть самые популярные покупки этого героя.',positionNote:'Позиция приблизительно определяется по рейтингу игроков команды по GPM, а количество добиваний используется как дополнительный критерий. Позиции 4 и 5 могут быть неточными.',positionMeta:'разобранных матчей в выборке',positionLoading:'Загружаем сборку позиции…',positionUnavailable:'Сборки по позициям временно недоступны. Попробуй позже.',noPositionData:'Для этой позиции не найдено разобранных покупок предметов.',pos1:'Поз. 1 · Керри',pos2:'Поз. 2 · Мид',pos3:'Поз. 3 · Оффлейн',pos4:'Поз. 4 · Семи-саппорт',pos5:'Поз. 5 · Хард-саппорт',
 offline:'Локальный каталог · API недоступно',offlineNotice:'Показан локальный каталог героев. Для актуальной статистики и сборок нужно подключение к OpenDota.',
 retry:'↻ Попробовать снова',itemsError:'Не удалось загрузить предметы. Проверь соединение и открой героя снова.',
 noItems:'В OpenDota пока нет данных о покупках этого героя.',noStage:'Нет данных для этой стадии',
@@ -182,6 +242,10 @@ function applyLanguage(lang){
  document.querySelectorAll('[data-ph]').forEach(el=>{el.placeholder=tr(el.dataset.ph)});
  const selector=document.querySelector('#lang');if(selector&&selector.value!==currentLang)selector.value=currentLang;
  if(typeof render==='function'&&heroes.length)render();
+ if(typeof currentHeroId!=='undefined'&&currentHeroId!==null){
+  renderPositionTabs();
+  if(positionRowsByHero[currentHeroId])renderPositionBuild(positionRowsByHero[currentHeroId]);
+ }
 }
 document.addEventListener('change',e=>{if(e.target.id==='lang')applyLanguage(e.target.value)});
 
@@ -263,7 +327,7 @@ function getItemInfo(key){
  const byKey=items[key];
  if(byKey)return byKey;
  const all=Object.values(items);
- return all.find(item=>String(item?.id)===String(key))||{};
+ return all.find(item=>String(item?.id)===String(key)||String(item?.name)===String(key))||{};
 }
 function renderPopularItems(pop){
  const phases=[
@@ -290,30 +354,140 @@ function renderPopularItems(pop){
   return `<section class="buildbox"><h3><span>${label}</span><span class="phase-time">${time}</span></h3><div class="build-items">${cards||'<div class="item-empty">'+tr('noStage')+'</div>'}</div></section>`;
  }).join('');
 }
-async function openHero(id){
- const h=heroes.find(x=>x.id===id);if(!h)return;
- $('#modalName').textContent=h.localized_name;
- $('#modalRoles').textContent=(h.roles||[]).join(' · ')+' · '+(attrName[h.primary_attr]||'');
- $('#modalImage').style.backgroundImage=`linear-gradient(90deg,#11192355,#11192322),url(https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/${h.name.replace('npc_dota_hero_','')}.png)`;
- $('#detailStats').innerHTML=statsAvailable?`<div><small>${tr('winrate')}</small><b class="${rate(h)>=50?'good':'bad'}">${rate(h).toFixed(1)}%</b></div><div><small>${tr('picks')}</small><b>${fmt(picks(h))}</b></div><div><small>${tr('wins')}</small><b>${fmt(wins(h))}</b></div>`:`<div><small>Вінрейт</small><b>—</b></div><div><small>${tr('picks')}</small><b>—</b></div><div><small>${tr('wins')}</small><b>—</b></div>`;
- $('#builds').innerHTML='<div class="empty">Завантажуємо популярні предмети…</div>';
- $('#modalback').classList.add('show');
+
+let currentHeroId=null;
+let currentPosition=1;
+const positionRowsByHero={};
+const positionLoadingByHero={};
+
+function buildPositionSql(heroId){
+ const id=Number(heroId);
+ if(!Number.isInteger(id)||id<1||id>300)throw new Error('Invalid hero id');
+ return [
+  'WITH hero_match_ids AS (',
+  ' SELECT match_id FROM player_matches',
+  ' WHERE hero_id = '+id+' AND purchase_log IS NOT NULL',
+  ' ORDER BY match_id DESC LIMIT 120',
+  '), ranked_team_players AS (',
+  ' SELECT pm.match_id,pm.player_slot,pm.hero_id,pm.purchase_log,',
+  ' ROW_NUMBER() OVER (PARTITION BY pm.match_id,(pm.player_slot < 128)',
+  ' ORDER BY pm.gold_per_min DESC NULLS LAST,pm.last_hits DESC NULLS LAST) AS estimated_position',
+  ' FROM player_matches pm JOIN hero_match_ids hm USING(match_id)',
+  ' WHERE pm.gold_per_min IS NOT NULL',
+  '), hero_position_samples AS (',
+  ' SELECT match_id,purchase_log,estimated_position',
+  ' FROM ranked_team_players WHERE hero_id = '+id+' AND estimated_position BETWEEN 1 AND 5',
+  '), role_sample_counts AS (',
+  ' SELECT estimated_position,COUNT(DISTINCT match_id) AS sample_matches',
+  ' FROM hero_position_samples GROUP BY estimated_position',
+  '), item_events AS (',
+  ' SELECT hp.match_id,hp.estimated_position,',
+  " CASE WHEN (purchase->>'time')::int < 0 THEN 'start_game'",
+  " WHEN (purchase->>'time')::int < 600 THEN 'early_game'",
+  " WHEN (purchase->>'time')::int < 1500 THEN 'mid_game'",
+  " ELSE 'late_game' END AS phase,",
+  " purchase->>'key' AS item_key",
+  ' FROM hero_position_samples hp',
+  ' CROSS JOIN LATERAL unnest(hp.purchase_log) AS purchase_rows(purchase)',
+  " WHERE COALESCE(purchase->>'key','') <> ''",
+  " AND COALESCE(purchase->>'time','') ~ '^-?[0-9]+$'",
+  ')',
+  'SELECT e.estimated_position,e.phase,e.item_key,COUNT(*) AS item_count,',
+  'COUNT(DISTINCT e.match_id) AS matches_with_item,MAX(rs.sample_matches) AS sample_matches',
+  'FROM item_events e JOIN role_sample_counts rs USING(estimated_position)',
+  'GROUP BY e.estimated_position,e.phase,e.item_key,rs.sample_matches',
+  'ORDER BY e.estimated_position,e.phase,item_count DESC'
+ ].join('\n');
+}
+
+function renderPositionTabs(){
+ const holder=$('#positionTabs');
+ if(!holder)return;
+ holder.innerHTML=[1,2,3,4,5].map(pos=>
+  '<button type="button" class="position-tab '+(currentPosition===pos?'active':'')+'" data-position="'+pos+'" aria-pressed="'+(currentPosition===pos)+'">'+tr('pos'+pos)+'</button>'
+ ).join('');
+}
+
+function renderPositionBuild(rows){
+ const selected=(rows||[]).filter(row=>Number(row.estimated_position)===currentPosition);
+ if(!selected.length){
+  $('#builds').innerHTML='<div class="empty">'+tr('noPositionData')+'</div>';
+  $('#positionMeta').textContent='';
+  return;
+ }
+ const grouped={start_game:{},early_game:{},mid_game:{},late_game:{}};
+ let sampleMatches=0;
+ for(const row of selected){
+  const phase=String(row.phase||'');
+  const key=String(row.item_key||'');
+  if(!grouped[phase]||!key)continue;
+  grouped[phase][key]=Number(row.item_count)||0;
+  sampleMatches=Math.max(sampleMatches,Number(row.sample_matches)||0);
+ }
+ $('#builds').innerHTML=renderPopularItems(grouped);
+ $('#positionMeta').textContent=sampleMatches+' '+tr('positionMeta');
+}
+
+async function loadPositionBuildData(heroId){
+ if(positionLoadingByHero[heroId])return;
+ positionLoadingByHero[heroId]=true;
+ $('#builds').innerHTML='<div class="empty">'+tr('positionLoading')+'</div>';
+ $('#positionMeta').textContent='';
  try{
-  const [popResult,itemsResult]=await Promise.allSettled([
-   getJson(`${API}/heroes/${id}/itemPopularity`),
+  const url=API+'/explorer?sql='+encodeURIComponent(buildPositionSql(heroId));
+  const [queryResult,itemResult]=await Promise.allSettled([
+   getJson(url),
    Object.keys(items).length?Promise.resolve(items):getJson(API+'/constants/items')
   ]);
-  if(itemsResult.status==='fulfilled'&&itemsResult.value)items=itemsResult.value;
-  if(popResult.status!=='fulfilled')throw popResult.reason;
-  const pop=popResult.value;
-  const keys=['start_game_items','early_game_items','mid_game_items','late_game_items','start_game','early_game','mid_game','late_game'];
-  const hasAny=keys.some(key=>pop?.[key]&&Object.keys(pop[key]).length);
-  $('#builds').innerHTML=hasAny?renderPopularItems(pop):'<div class="empty">'+tr('noItems')+'</div>';
- }catch(e){
-  $('#builds').innerHTML='<div class="empty">'+tr('itemsError')+'</div>';
+  if(itemResult.status==='fulfilled'&&itemResult.value)items=itemResult.value;
+  if(queryResult.status!=='fulfilled')throw queryResult.reason;
+  const payload=queryResult.value;
+  if(payload?.err)throw new Error(String(payload.err));
+  const rows=Array.isArray(payload?.rows)?payload.rows:[];
+  positionRowsByHero[heroId]=rows;
+  if(Number(heroId)!==currentHeroId)return;
+  renderPositionBuild(rows);
+ }catch(error){
+  if(Number(heroId)===currentHeroId){
+   $('#builds').innerHTML='<div class="empty">'+tr('positionUnavailable')+'</div>';
+   $('#positionMeta').textContent='';
+  }
+ }finally{
+  positionLoadingByHero[heroId]=false;
  }
 }
-$('#heroList').addEventListener('click',e=>{let row=e.target.closest('.hero-row');if(row)openHero(Number(row.dataset.id))});
+
+function selectHeroPosition(position){
+ const pos=Number(position);
+ if(!Number.isInteger(pos)||pos<1||pos>5)return;
+ currentPosition=pos;
+ renderPositionTabs();
+ const rows=positionRowsByHero[currentHeroId];
+ if(rows)renderPositionBuild(rows);
+ else if(!positionLoadingByHero[currentHeroId])loadPositionBuildData(currentHeroId);
+}
+
+async function openHero(id){
+ const hero=heroes.find(x=>x.id===id);
+ if(!hero)return;
+ currentHeroId=id;
+ currentPosition=1;
+ $('#modalName').textContent=hero.localized_name;
+ $('#modalRoles').textContent=(hero.roles||[]).join(' · ')+' · '+(attrName[hero.primary_attr]||'');
+ $('#modalImage').style.backgroundImage='linear-gradient(90deg,#11192355,#11192322),url(https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/'+hero.name.replace('npc_dota_hero_','')+'.png)';
+ $('#detailStats').innerHTML=statsAvailable
+  ?'<div><small>'+tr('winrate')+'</small><b class="'+(rate(hero)>=50?'good':'bad')+'">'+rate(hero).toFixed(1)+'%</b></div><div><small>'+tr('picks')+'</small><b>'+fmt(picks(hero))+'</b></div><div><small>'+tr('wins')+'</small><b>'+fmt(wins(hero))+'</b></div>'
+  :'<div><small>'+tr('winrate')+'</small><b>—</b></div><div><small>'+tr('picks')+'</small><b>—</b></div><div><small>'+tr('wins')+'</small><b>—</b></div>';
+ $('#positionIntro').textContent=tr('positionIntro');
+ $('#positionNote').textContent=tr('positionNote');
+ renderPositionTabs();
+ $('#modalback').classList.add('show');
+ if(positionRowsByHero[id])renderPositionBuild(positionRowsByHero[id]);
+ else loadPositionBuildData(id);
+}
+
+$('#positionTabs').addEventListener('click',e=>{const tab=e.target.closest('[data-position]');if(tab)selectHeroPosition(tab.dataset.position)});
+$('#heroList').addEventListener('click',e=>{let row=e.target.closest('.hero-row');if(row){document.querySelectorAll('.hero-row.active').forEach(el=>el.classList.remove('active'));row.classList.add('active');openHero(Number(row.dataset.id))}});
 $('#search').addEventListener('input',render);$('#attr').addEventListener('change',render);$('#sort').addEventListener('change',render);
 $('#close').onclick=()=>$('#modalback').classList.remove('show');$('#modalback').addEventListener('click',e=>{if(e.target.id==='modalback')e.currentTarget.classList.remove('show')});
 applyLanguage('en');

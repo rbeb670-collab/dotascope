@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://rbeb670-collab.github.io/dotascope/sitemap.xml
